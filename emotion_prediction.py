@@ -2,11 +2,10 @@ import string
 import joblib
 import streamlit as st
 
-# Load saved model and vectorizer
 model = joblib.load('emotion_model.pkl')
 vectorizer = joblib.load('vectorizer.pkl')
 
-# Replace these labels with the exact mapping from your notebook
+
 EMOTION_MAP = {
     0: 'sadness',
     1: 'anger',
@@ -39,7 +38,7 @@ if st.button("Predict Emotion"):
 
         st.success(f"Predicted Emotion: **{emotion.capitalize()}**")
 
-        # Optional: show confidence score
+        
         if hasattr(model, "predict_proba"):
             confidence = model.predict_proba(vec).max() * 100
             st.caption(f"Confidence: {confidence:.1f}%")
